@@ -1,17 +1,20 @@
 import React from 'react'
-import Navbar from './Navbar'
-import Doctorcard from './Doctorcard'
-import AddDoctor from './AddDoctor'
+import { BrowserRouter,Routes,Route } from 'react-router-dom'
 import Patients from './Patients'
+import Navbar from './Navbar'
+import AddDoctor from './AddDoctor'
+import Home from './Home'
+import Login from './Login'
 export default function App() {
   return (
-    <div>
+    <BrowserRouter>
       <Navbar/>
-      {/* <AddDoctor/> */}
-      <Patients/>
-      {/* <Doctorcard Name="geetha" age="35" gender="female"  specialization="heart"/>
-      <Doctorcard Name="priya" age="22" gender="female"  specialization="kidney"/>
-      <Doctorcard Name="venu" age="40" gender="male"  specialization="liver"/>  */}
-    </div>
+      <Routes>
+        <Route path="/" element={<Home/>}/>
+        <Route path="/login" element={<Login/>}/>
+        <Route path="/add-doctor" element={<AddDoctor/>}/>
+        <Route path="/patients" element={<Patients/>}/>
+      </Routes>
+    </BrowserRouter>
   )
 }

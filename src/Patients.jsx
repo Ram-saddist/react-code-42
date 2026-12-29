@@ -5,7 +5,7 @@ export default function Patients() {
         fetchPatients()
     }, [])
     const [patients, setPatients] = useState([])
-    const [search,setSearch]=useState("")
+    const [search, setSearch] = useState("")
     function fetchPatients() {
         axios.get("https://doc-back1.onrender.com/patients")
             .then((res) => {
@@ -13,36 +13,29 @@ export default function Patients() {
                 setPatients(res.data)
             })
     }
-
     const filteredPatients=patients.filter((i)=>{
         return i.name.toLowerCase().match(search.toLowerCase())
     })
-
     return (
-        <div className='container mt-3'>
-            <div className="row my-3">
-               <div className="col-12 col-md-5">
-                 <input 
-                    type="text" 
-                    placeholder='Enter patient name' 
-                    className='form-control' 
-                    onChange={(e)=>setSearch(e.target.value)}/>
-               </div>
+        <div className='container mt-3 '>
+            <div className='row  my-3 '>
+                <div className='col-12 col-md-5'>
+                    <input type="text" className='form-control' placeholder='enter the text' name="name" onChange={(e) => setSearch(e.target.value)} />
+                </div>
             </div>
             <div className='row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3 '>
                 {
                     filteredPatients.length == 0 ? (
-                        <p>No Data</p>
+                        <p>NoData</p>
                     ) : (
-                        filteredPatients.map((i) => (
+                       filteredPatients.map((i) => (
                             <div className='col' key={i.id}>
                                 <div className='card p-3'>
-                                    <p>Patient Name:{i.name}</p>
+                                    <p>PatientName:{i.name}</p>
                                     <p>Age:{i.age}</p>
-                                    <p>Gender:{i.gender}</p>
-                                    <p>Disease:{i.disease}</p>
-                                    <p>Doctor Allocated:{i.doctor.name}</p>
+                                    <p>DoctorAllocated:{i.doctor.name}</p>
                                 </div>
+
                             </div>
                         ))
                     )
